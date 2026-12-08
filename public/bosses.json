@@ -1,0 +1,1790 @@
+[
+  {
+    "name": "Izaro",
+    "location": "The Labyrinth",
+    "difficulties": [
+      {
+        "name": "Izaro",
+        "items": [
+          {
+            "name": "Glitterdisc",
+            "odds": ""
+          },
+          {
+            "name": "Izaro's Turmoil",
+            "odds": ""
+          },
+          {
+            "name": "Izaro's Dilemma",
+            "odds": ""
+          },
+          {
+            "name": "Spine of the First Claimant",
+            "odds": ""
+          },
+          {
+            "name": "Winds of Change",
+            "odds": ""
+          },
+          {
+            "name": "Xirgil's Crank",
+            "odds": ""
+          },
+          {
+            "name": "Death's Door",
+            "odds": ""
+          }
+        ],
+        "entry": {
+          "label": "Offering to the Goddess",
+          "items": [
+            {
+              "name": "Offering to the Goddess",
+              "count": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Atziri",
+    "location": "Alluring Abyss",
+    "difficulties": [
+      {
+        "name": "Atziri",
+        "items": [
+          {
+            "name": "Atziri's Promise",
+            "odds": "(48%)",
+            "group": "base"
+          },
+          {
+            "name": "Triumvirate Authority (3 random modifiers)",
+            "odds": "(18%)",
+            "group": "base"
+          },
+          {
+            "name": "Atziri's Step",
+            "odds": "(15%)",
+            "group": "base"
+          },
+          {
+            "name": "Doryani's Invitation",
+            "odds": "(15%)",
+            "group": "base"
+          },
+          {
+            "name": "Doryani's Catalyst",
+            "odds": "(3%)",
+            "group": "base"
+          },
+          {
+            "name": "Pledge of Hands",
+            "odds": "(~1%)",
+            "group": "base"
+          },
+          {
+            "name": "Soul Core of Instability",
+            "odds": "(base ~3%)",
+            "group": "soul"
+          },
+          {
+            "name": "Soul Core of Might",
+            "odds": "(base ~1%)",
+            "group": "soul"
+          },
+          {
+            "name": "Soul Core of Finesse",
+            "odds": "(base ~1%)",
+            "group": "soul"
+          },
+          {
+            "name": "Soul Core of Intellect",
+            "odds": "(base ~1%)",
+            "group": "soul"
+          },
+          {
+            "name": "Royal Visage",
+            "odds": "(80%, Area level 81+)",
+            "group": "encounter"
+          },
+          {
+            "name": "Sacrificial Garb",
+            "odds": "(~15%)",
+            "group": "additional"
+          },
+          {
+            "name": "Chasing Risk",
+            "odds": "(?%)",
+            "group": "additional"
+          }
+        ],
+        "entry": {
+          "label": "Apex of Atzoatl",
+          "items": [
+            {
+              "name": "Apex of Atzoatl",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Uber Atziri",
+        "items": [
+          {
+            "name": "Atziri's Splendour",
+            "odds": "(~55%)",
+            "group": "base"
+          },
+          {
+            "name": "The Vertex",
+            "odds": "(~33%)",
+            "group": "base"
+          },
+          {
+            "name": "Atziri's Disfavour",
+            "odds": "(~4%)",
+            "group": "base"
+          },
+          {
+            "name": "Triumvirate Authority (4 random modifiers)",
+            "odds": "(~2.5%)",
+            "group": "base"
+          },
+          {
+            "name": "Atziri's Reflection",
+            "odds": "(~2.5%)",
+            "group": "base"
+          },
+          {
+            "name": "Atziri's Rule",
+            "odds": "(~2.5%)",
+            "group": "base"
+          },
+          {
+            "name": "Atziri's Acuity",
+            "odds": "(<1%)",
+            "group": "base"
+          },
+          {
+            "name": "Soul Core of Instability",
+            "odds": "(base ~7%)",
+            "group": "soul"
+          },
+          {
+            "name": "Soul Core of Might",
+            "odds": "(base 2%)",
+            "group": "soul"
+          },
+          {
+            "name": "Soul Core of Finesse",
+            "odds": "(base 2%)",
+            "group": "soul"
+          },
+          {
+            "name": "Soul Core of Intellect",
+            "odds": "(base 2%)",
+            "group": "soul"
+          },
+          {
+            "name": "Beauty",
+            "odds": "(~15%)",
+            "group": "encounter"
+          },
+          {
+            "name": "Vaal Sacrifice Support",
+            "odds": "(8%)",
+            "group": "encounter"
+          },
+          {
+            "name": "Greater Spell Echo Support",
+            "odds": "(8%)",
+            "group": "encounter"
+          },
+          {
+            "name": "The Price of Devotion",
+            "odds": "(<0.1%)",
+            "group": "encounter"
+          },
+          {
+            "name": "Triskaidekaphobia",
+            "odds": "(20%)",
+            "group": "encounter"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "The Shaper",
+    "location": "The Shaper's Realm",
+    "difficulties": [
+      {
+        "name": "Shaper",
+        "items": [
+          {
+            "name": "Shaper's Touch",
+            "odds": "(56%)",
+            "group": "base"
+          },
+          {
+            "name": "Voidwalker",
+            "odds": "(30%)",
+            "group": "base"
+          },
+          {
+            "name": "Solstice Vigil",
+            "odds": "(11%)",
+            "group": "base"
+          },
+          {
+            "name": "Dying Sun",
+            "odds": "(~3%)",
+            "group": "base"
+          },
+          {
+            "name": "Fragment of Knowledge",
+            "odds": "(50%)",
+            "group": "additional"
+          },
+          {
+            "name": "Fragment of Shape",
+            "odds": "(50%)",
+            "group": "additional"
+          },
+          {
+            "name": "Voidstorm Support",
+            "odds": "(10%)",
+            "group": "additional"
+          },
+          {
+            "name": "Shaper's Exalted Orb",
+            "odds": "(13%)",
+            "group": "additional"
+          },
+          {
+            "name": "Orb of Dominance",
+            "odds": "(3%)",
+            "group": "additional"
+          },
+          {
+            "name": "Decayed Voidstone",
+            "odds": "(Quest item)",
+            "group": "additional"
+          }
+        ],
+        "entry": {
+          "label": "Key to the Crucible",
+          "items": [
+            {
+              "name": "Fragment of the Hydra",
+              "count": 1
+            },
+            {
+              "name": "Fragment of the Chimera",
+              "count": 1
+            },
+            {
+              "name": "Fragment of the Phoenix",
+              "count": 1
+            },
+            {
+              "name": "Fragment of the Minotaur",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Uber Shaper",
+        "items": [
+          {
+            "name": "Echoes of Creation",
+            "odds": "(32%)",
+            "group": "base"
+          },
+          {
+            "name": "Entropic Devastation",
+            "odds": "(31%)",
+            "group": "base"
+          },
+          {
+            "name": "The Unblinking Eye",
+            "odds": "(19%)",
+            "group": "base"
+          },
+          {
+            "name": "The Tides of Time",
+            "odds": "(16%)",
+            "group": "base"
+          },
+          {
+            "name": "Starforge",
+            "odds": "(2%)",
+            "group": "base"
+          },
+          {
+            "name": "Sublime Vision",
+            "odds": "(~2%)",
+            "group": "encounter"
+          },
+          {
+            "name": "Cosmic Reliquary Key",
+            "odds": "(~1%)",
+            "group": "encounter"
+          }
+        ],
+        "entry": {
+          "label": "Cosmic Fragment",
+          "items": [
+            {
+              "name": "Cosmic Fragment",
+              "count": 4
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "The Elder",
+    "location": "Absence of Value and Meaning",
+    "difficulties": [
+      {
+        "name": "Elder",
+        "items": [
+          {
+            "name": "Cyclopean Coil",
+            "odds": "(30%)",
+            "group": "base"
+          },
+          {
+            "name": "Blasphemer's Grasp",
+            "odds": "(26%)",
+            "group": "base"
+          },
+          {
+            "name": "Impresence",
+            "odds": "(20%)",
+            "group": "base"
+          },
+          {
+            "name": "Hopeshredder",
+            "odds": "(8%)",
+            "group": "base"
+          },
+          {
+            "name": "Nebuloch",
+            "odds": "(8%)",
+            "group": "base"
+          },
+          {
+            "name": "Shimmeron",
+            "odds": "(8%)",
+            "group": "base"
+          },
+          {
+            "name": "Fragment of Terror",
+            "odds": "(50%)",
+            "group": "additional"
+          },
+          {
+            "name": "Fragment of Emptiness",
+            "odds": "(50%)",
+            "group": "additional"
+          },
+          {
+            "name": "Watcher's Eye",
+            "odds": "(40%, 2 mod)",
+            "group": "additional",
+            "maxIlvl": 85
+          },
+          {
+            "name": "Elder's Exalted Orb",
+            "odds": "(12%)",
+            "group": "additional"
+          },
+          {
+            "name": "Eldritch Blasphemy Support",
+            "odds": "(~10%)",
+            "group": "additional"
+          },
+          {
+            "name": "Orb of Dominance",
+            "odds": "(~2%)",
+            "group": "additional"
+          },
+          {
+            "name": "Void of the Elements",
+            "odds": "(≤0.5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Decayed Voidstone",
+            "odds": "(Quest item)",
+            "group": "additional"
+          }
+        ],
+        "entry": {
+          "label": "Key to Decay",
+          "items": [
+            {
+              "name": "Fragment of Purification",
+              "count": 1
+            },
+            {
+              "name": "Fragment of Constriction",
+              "count": 1
+            },
+            {
+              "name": "Fragment of Enslavement",
+              "count": 1
+            },
+            {
+              "name": "Fragment of Eradication",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Uber Elder",
+        "location": "The Shaper's Realm",
+        "items": [
+          {
+            "name": "Mark of the Shaper",
+            "odds": "(35%)",
+            "group": "base"
+          },
+          {
+            "name": "Mark of the Elder",
+            "odds": "(35%)",
+            "group": "base"
+          },
+          {
+            "name": "Voidfletcher",
+            "odds": "(~20%)",
+            "group": "base"
+          },
+          {
+            "name": "Indigon",
+            "odds": "(~8%)",
+            "group": "base"
+          },
+          {
+            "name": "Disintegrator",
+            "odds": "(~2%)",
+            "group": "base"
+          },
+          {
+            "name": "Void Shockwave Support",
+            "odds": "(10%)",
+            "group": "additional"
+          },
+          {
+            "name": "Watcher's Eye",
+            "odds": "(35%, 3 mod)",
+            "group": "additional",
+            "maxIlvl": 86
+          },
+          {
+            "name": "Shaper's Exalted Orb",
+            "odds": "(13%)",
+            "group": "additional"
+          },
+          {
+            "name": "Elder's Exalted Orb",
+            "odds": "(13%)",
+            "group": "additional"
+          },
+          {
+            "name": "Orb of Dominance",
+            "odds": "(6%)",
+            "group": "additional"
+          },
+          {
+            "name": "Void of the Elements",
+            "odds": "(≤1%)",
+            "group": "additional"
+          },
+          {
+            "name": "Auspicious Ambitions",
+            "odds": "(<0.5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Decayed Voidstone",
+            "odds": "(Quest item, first kill)",
+            "group": "additional"
+          }
+        ],
+        "entry": {
+          "label": "Maddening Object",
+          "items": [
+            {
+              "name": "Fragment of Knowledge",
+              "count": 1
+            },
+            {
+              "name": "Fragment of Shape",
+              "count": 1
+            },
+            {
+              "name": "Fragment of Terror",
+              "count": 1
+            },
+            {
+              "name": "Fragment of Emptiness",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Uber Uber Elder",
+        "location": "The Shaper's Realm",
+        "items": [
+          {
+            "name": "Call of the Void",
+            "odds": "(46%)",
+            "group": "base"
+          },
+          {
+            "name": "The Devourer of Minds",
+            "odds": "(28.5%)",
+            "group": "base"
+          },
+          {
+            "name": "Soul Ascension",
+            "odds": "(9%)",
+            "group": "base"
+          },
+          {
+            "name": "The Eternity Shroud",
+            "odds": "(5%)",
+            "group": "base"
+          },
+          {
+            "name": "Voidforge",
+            "odds": "(~1.5%)",
+            "group": "base"
+          },
+          {
+            "name": "Sublime Vision",
+            "odds": "(~1.5%)",
+            "group": "encounter",
+            "minIlvl": 87
+          },
+          {
+            "name": "Decaying Reliquary Key",
+            "odds": "(~1.5%)",
+            "group": "encounter"
+          },
+          {
+            "name": "Curio of Decay",
+            "odds": "(5%)",
+            "group": "encounter"
+          },
+          {
+            "name": "Void Shockwave Support",
+            "odds": "(10%)",
+            "group": "additional"
+          },
+          {
+            "name": "Watcher's Eye",
+            "odds": "(35%, 3 mod)",
+            "group": "additional",
+            "minIlvl": 87
+          },
+          {
+            "name": "Shaper's Exalted Orb",
+            "odds": "(13%)",
+            "group": "additional"
+          },
+          {
+            "name": "Elder's Exalted Orb",
+            "odds": "(13%)",
+            "group": "additional"
+          },
+          {
+            "name": "Orb of Dominance",
+            "odds": "(6%)",
+            "group": "additional"
+          },
+          {
+            "name": "Void of the Elements",
+            "odds": "(≤1%)",
+            "group": "additional"
+          },
+          {
+            "name": "Auspicious Ambitions",
+            "odds": "(<0.5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Decayed Voidstone",
+            "odds": "(Quest item, first kill)",
+            "group": "additional"
+          }
+        ],
+        "entry": {
+          "label": "Decaying Fragment",
+          "items": [
+            {
+              "name": "Decaying Fragment",
+              "count": 4
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Al-Hezmin, the Hunter",
+    "location": "Hunter's Ambush",
+    "difficulties": [
+      {
+        "name": "Al-Hezmin, the Hunter",
+        "items": [
+          {
+            "name": "Council of Cats",
+            "odds": ""
+          },
+          {
+            "name": "Dementophobia",
+            "odds": ""
+          },
+          {
+            "name": "Hunter's Exalted Orb",
+            "odds": ""
+          },
+          {
+            "name": "The Eternal War",
+            "odds": ""
+          },
+          {
+            "name": "The Price of Prescience",
+            "odds": ""
+          },
+          {
+            "name": "Justified Ambition",
+            "odds": ""
+          },
+          {
+            "name": "Al-Hezmin's Crest",
+            "odds": "(100%)"
+          },
+          {
+            "name": "A Fate Worse Than Death",
+            "odds": ""
+          }
+        ],
+        "entry": {
+          "label": "Al-Hezmin Map (Tier 16)",
+          "items": [
+            {
+              "name": "Al-Hezmin Map (Tier 16)",
+              "count": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Veritania, the Redeemer",
+    "location": "Redeemer's Eyrie",
+    "difficulties": [
+      {
+        "name": "Veritania, the Redeemer",
+        "items": [
+          {
+            "name": "Dementophobia",
+            "odds": ""
+          },
+          {
+            "name": "Love Through Ice",
+            "odds": ""
+          },
+          {
+            "name": "Redeemer's Exalted Orb",
+            "odds": ""
+          },
+          {
+            "name": "The Eternal War",
+            "odds": ""
+          },
+          {
+            "name": "The Price of Prescience",
+            "odds": ""
+          },
+          {
+            "name": "Justified Ambition",
+            "odds": ""
+          },
+          {
+            "name": "Veritania's Crest",
+            "odds": "(100%)"
+          },
+          {
+            "name": "A Fate Worse Than Death",
+            "odds": ""
+          }
+        ],
+        "entry": {
+          "label": "Veritania Map (Tier 16)",
+          "items": [
+            {
+              "name": "Veritania Map (Tier 16)",
+              "count": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Drox, the Warlord",
+    "location": "Warlord's Keep",
+    "difficulties": [
+      {
+        "name": "Drox, the Warlord",
+        "items": [
+          {
+            "name": "Dementophobia",
+            "odds": ""
+          },
+          {
+            "name": "The Eternal War",
+            "odds": ""
+          },
+          {
+            "name": "The Price of Prescience",
+            "odds": ""
+          },
+          {
+            "name": "The Strategist",
+            "odds": ""
+          },
+          {
+            "name": "Warlord's Exalted Orb",
+            "odds": ""
+          },
+          {
+            "name": "Justified Ambition",
+            "odds": ""
+          },
+          {
+            "name": "Drox's Crest",
+            "odds": "(100%)"
+          },
+          {
+            "name": "A Fate Worse Than Death",
+            "odds": ""
+          }
+        ],
+        "entry": {
+          "label": "Drox Map (Tier 16)",
+          "items": [
+            {
+              "name": "Drox Map (Tier 16)",
+              "count": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Baran, the Crusader",
+    "location": "Crusader's Sanctum",
+    "difficulties": [
+      {
+        "name": "Baran, the Crusader",
+        "items": [
+          {
+            "name": "Crusader's Exalted Orb",
+            "odds": ""
+          },
+          {
+            "name": "Dementophobia",
+            "odds": ""
+          },
+          {
+            "name": "Succor of the Sinless",
+            "odds": ""
+          },
+          {
+            "name": "The Eternal War",
+            "odds": ""
+          },
+          {
+            "name": "The Price of Prescience",
+            "odds": ""
+          },
+          {
+            "name": "Justified Ambition",
+            "odds": ""
+          },
+          {
+            "name": "Baran's Crest",
+            "odds": "(100%)"
+          },
+          {
+            "name": "A Fate Worse Than Death",
+            "odds": ""
+          }
+        ],
+        "entry": {
+          "label": "Baran Map (Tier 16)",
+          "items": [
+            {
+              "name": "Baran Map (Tier 16)",
+              "count": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Sirus, Awakener of Worlds",
+    "location": "Eye of the Storm",
+    "difficulties": [
+      {
+        "name": "Sirus",
+        "items": [
+          {
+            "name": "Hands of the High Templar",
+            "odds": "(43%)",
+            "group": "base"
+          },
+          {
+            "name": "Crown of the Inward Eye",
+            "odds": "(32%)",
+            "group": "base"
+          },
+          {
+            "name": "The Burden of Truth",
+            "odds": "(20%)",
+            "group": "base"
+          },
+          {
+            "name": "Thread of Hope",
+            "odds": "(5%)",
+            "group": "base"
+          },
+          {
+            "name": "Annihilation Support",
+            "odds": "(7%)",
+            "group": "additional"
+          },
+          {
+            "name": "Orb of Dominance",
+            "odds": "(5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Awakener's Orb",
+            "odds": "(20%)",
+            "group": "additional"
+          },
+          {
+            "name": "A Fate Worse Than Death",
+            "odds": "(4%)",
+            "group": "additional"
+          }
+        ],
+        "entry": {
+          "label": "Crest of the Elderslayers",
+          "items": [
+            {
+              "name": "Al-Hezmin's Crest",
+              "count": 1
+            },
+            {
+              "name": "Veritania's Crest",
+              "count": 1
+            },
+            {
+              "name": "Drox's Crest",
+              "count": 1
+            },
+            {
+              "name": "Baran's Crest",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Uber Sirus",
+        "items": [
+          {
+            "name": "Thread of Hope (Massive Ring)",
+            "odds": "(44%)",
+            "group": "base"
+          },
+          {
+            "name": "The Tempest Rising",
+            "odds": "(28%)",
+            "group": "base"
+          },
+          {
+            "name": "Zana's Ingenuity",
+            "odds": "(18%)",
+            "group": "base"
+          },
+          {
+            "name": "Oriath's End",
+            "odds": "(9%)",
+            "group": "base"
+          },
+          {
+            "name": "The Saviour",
+            "odds": "(≤1%)",
+            "group": "base"
+          },
+          {
+            "name": "Oubliette Reliquary Key",
+            "odds": "(~1.5%)",
+            "group": "encounter"
+          }
+        ],
+        "entry": {
+          "label": "Awakening Fragment",
+          "items": [
+            {
+              "name": "Awakening Fragment",
+              "count": 4
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "The Maven",
+    "location": "Absence of Mercy and Empathy",
+    "difficulties": [
+      {
+        "name": "Maven",
+        "items": [
+          {
+            "name": "Legacy of Fury",
+            "odds": "(41%)",
+            "group": "base"
+          },
+          {
+            "name": "Graven's Secret",
+            "odds": "(17%)",
+            "group": "base"
+          },
+          {
+            "name": "Arn's Anguish",
+            "odds": "(17%)",
+            "group": "base"
+          },
+          {
+            "name": "Olesya's Delight",
+            "odds": "(17%)",
+            "group": "base"
+          },
+          {
+            "name": "Doppelgänger Guise",
+            "odds": "(7%)",
+            "group": "base"
+          },
+          {
+            "name": "Echoforge",
+            "odds": "(1%)",
+            "group": "base"
+          },
+          {
+            "name": "Ceremonial Voidstone",
+            "odds": "(Quest item, first kill)",
+            "group": "additional"
+          },
+          {
+            "name": "Invert the Rules Support",
+            "odds": "(10%)",
+            "group": "additional"
+          },
+          {
+            "name": "Orb of Conflict",
+            "odds": "(32%)",
+            "group": "additional"
+          },
+          {
+            "name": "Auspicious Ambitions",
+            "odds": "(<0.05%)",
+            "group": "additional"
+          }
+        ],
+        "entry": {
+          "label": "The Maven's Writ",
+          "items": [
+            {
+              "name": "The Maven's Writ",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Uber Maven",
+        "items": [
+          {
+            "name": "Viridi's Veil",
+            "odds": "(52%)",
+            "group": "base"
+          },
+          {
+            "name": "Impossible Escape",
+            "odds": "(31.5%)",
+            "group": "base"
+          },
+          {
+            "name": "Grace of the Goddess",
+            "odds": "(14%)",
+            "group": "base"
+          },
+          {
+            "name": "Progenesis",
+            "odds": "(2.5%)",
+            "group": "base"
+          },
+          {
+            "name": "Awakened Empower Support",
+            "odds": "(~0.6%)",
+            "group": "encounter"
+          },
+          {
+            "name": "Awakened Enhance Support",
+            "odds": "(1%)",
+            "group": "encounter"
+          },
+          {
+            "name": "Awakened Enlighten Support",
+            "odds": "(0.5%)",
+            "group": "encounter"
+          },
+          {
+            "name": "Eclipse Support",
+            "odds": "(2%)",
+            "group": "encounter"
+          },
+          {
+            "name": "Shiny Reliquary Key",
+            "odds": "(~0.7%)",
+            "group": "encounter"
+          },
+          {
+            "name": "Curio of Potential",
+            "odds": "(5%)",
+            "group": "encounter"
+          }
+        ],
+        "entry": {
+          "label": "Reality Fragment",
+          "items": [
+            {
+              "name": "Reality Fragment",
+              "count": 4
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "The Black Star",
+    "location": "Polaric Void",
+    "difficulties": [
+      {
+        "name": "The Black Star",
+        "items": [
+          {
+            "name": "Polaric Devastation",
+            "odds": "(3-5%)"
+          },
+          {
+            "name": "Sudden Dawn",
+            "odds": "(3-5%)"
+          },
+          {
+            "name": "The Eternal Struggle",
+            "odds": "(5-10%)"
+          },
+          {
+            "name": "Eldritch Orb of Annulment",
+            "odds": "(5-10%)"
+          },
+          {
+            "name": "Eldritch Chaos Orb",
+            "odds": "(5-10%)"
+          },
+          {
+            "name": "Eldritch Exalted Orb",
+            "odds": "(5-10%)"
+          },
+          {
+            "name": "Grand Eldritch Ember",
+            "odds": "(12-20%)"
+          },
+          {
+            "name": "Greater Eldritch Ember",
+            "odds": "(12-20%)"
+          }
+        ],
+        "entry": {
+          "label": "Polaric Invitation",
+          "items": [
+            {
+              "name": "Polaric Invitation",
+              "count": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "The Infinite Hunger",
+    "location": "Seething Chyme",
+    "difficulties": [
+      {
+        "name": "The Infinite Hunger",
+        "items": [
+          {
+            "name": "Choking Guilt",
+            "odds": "(~1%)"
+          },
+          {
+            "name": "Ceaseless Feast",
+            "odds": "(3-5%)"
+          },
+          {
+            "name": "Black Zenith",
+            "odds": "(3-5%)"
+          },
+          {
+            "name": "The Eternal Struggle",
+            "odds": "(5-10%)"
+          },
+          {
+            "name": "Eldritch Orb of Annulment",
+            "odds": "(5-10%)"
+          },
+          {
+            "name": "Eldritch Chaos Orb",
+            "odds": "(5-10%)"
+          },
+          {
+            "name": "Eldritch Exalted Orb",
+            "odds": "(5-10%)"
+          },
+          {
+            "name": "Grand Eldritch Ichor",
+            "odds": "(12-20%)"
+          },
+          {
+            "name": "Greater Eldritch Ichor",
+            "odds": "(12-20%)"
+          }
+        ],
+        "entry": {
+          "label": "Writhing Invitation",
+          "items": [
+            {
+              "name": "Writhing Invitation",
+              "count": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "The Searing Exarch",
+    "location": "Absence of Patience and Wisdom",
+    "difficulties": [
+      {
+        "name": "Exarch",
+        "items": [
+          {
+            "name": "Dawnbreaker",
+            "odds": "(63%)",
+            "group": "base"
+          },
+          {
+            "name": "Dawnstrider",
+            "odds": "(35%)",
+            "group": "base"
+          },
+          {
+            "name": "Dissolution of the Flesh",
+            "odds": "(2%)",
+            "group": "base"
+          },
+          {
+            "name": "Eldritch Voidstone",
+            "odds": "(Quest item, first kill)",
+            "group": "additional"
+          },
+          {
+            "name": "Overheat Support",
+            "odds": "",
+            "group": "additional"
+          },
+          {
+            "name": "Forbidden Flame",
+            "odds": "(5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Exceptional Eldritch Ember",
+            "odds": "(15%)",
+            "group": "additional"
+          },
+          {
+            "name": "Eldritch Orb of Annulment",
+            "odds": "(5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Eldritch Chaos Orb",
+            "odds": "(5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Eldritch Exalted Orb",
+            "odds": "(5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Auspicious Ambitions",
+            "odds": "(<1%)",
+            "group": "additional"
+          }
+        ],
+        "entry": {
+          "label": "Incandescent Invitation",
+          "items": [
+            {
+              "name": "Incandescent Invitation",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Uber Exarch",
+        "items": [
+          {
+            "name": "The Annihilating Light",
+            "odds": "(45.5%)",
+            "group": "base"
+          },
+          {
+            "name": "Annihilation's Approach",
+            "odds": "(29%)",
+            "group": "base"
+          },
+          {
+            "name": "Crystallised Omniscience",
+            "odds": "(24%)",
+            "group": "base"
+          },
+          {
+            "name": "The Celestial Brace",
+            "odds": "(1.5%)",
+            "group": "base"
+          },
+          {
+            "name": "Forbidden Flame",
+            "odds": "(5%)",
+            "group": "encounter"
+          },
+          {
+            "name": "Archive Reliquary Key",
+            "odds": "(1.5%)",
+            "group": "encounter"
+          },
+          {
+            "name": "Curio of Absorption",
+            "odds": "(5%)",
+            "group": "encounter"
+          }
+        ],
+        "entry": {
+          "label": "Blazing Fragment",
+          "items": [
+            {
+              "name": "Blazing Fragment",
+              "count": 4
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "The Eater of Worlds",
+    "location": "Absence of Symmetry and Harmony",
+    "difficulties": [
+      {
+        "name": "Eater",
+        "items": [
+          {
+            "name": "Inextricable Fate",
+            "odds": "(55%)",
+            "group": "base"
+          },
+          {
+            "name": "The Gluttonous Tide",
+            "odds": "(43%)",
+            "group": "base"
+          },
+          {
+            "name": "Melding of the Flesh",
+            "odds": "(2%)",
+            "group": "base"
+          },
+          {
+            "name": "Eldritch Voidstone",
+            "odds": "(Quest item, first kill)",
+            "group": "additional"
+          },
+          {
+            "name": "Gluttony Support",
+            "odds": "",
+            "group": "additional"
+          },
+          {
+            "name": "Forbidden Flesh",
+            "odds": "(5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Exceptional Eldritch Ichor",
+            "odds": "(15%)",
+            "group": "additional"
+          },
+          {
+            "name": "Eldritch Orb of Annulment",
+            "odds": "(5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Eldritch Chaos Orb",
+            "odds": "(5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Eldritch Exalted Orb",
+            "odds": "(5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Auspicious Ambitions",
+            "odds": "",
+            "group": "additional"
+          }
+        ],
+        "entry": {
+          "label": "Screaming Invitation",
+          "items": [
+            {
+              "name": "Screaming Invitation",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Uber Eater",
+        "items": [
+          {
+            "name": "Ravenous Passion",
+            "odds": "(68%)",
+            "group": "base"
+          },
+          {
+            "name": "Ashes of the Stars",
+            "odds": "(30%)",
+            "group": "base"
+          },
+          {
+            "name": "Nimis",
+            "odds": "(~2%)",
+            "group": "base"
+          },
+          {
+            "name": "Forbidden Flesh",
+            "odds": "(5%)",
+            "group": "encounter"
+          },
+          {
+            "name": "Visceral Reliquary Key",
+            "odds": "(1%)",
+            "group": "encounter"
+          },
+          {
+            "name": "Curio of Consumption",
+            "odds": "(5%)",
+            "group": "encounter"
+          }
+        ],
+        "entry": {
+          "label": "Devouring Fragment",
+          "items": [
+            {
+              "name": "Devouring Fragment",
+              "count": 4
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Incarnation of Neglect",
+    "location": "Courtyard of Wasting",
+    "difficulties": [
+      {
+        "name": "Regular Neglect",
+        "items": [
+          {
+            "name": "Betrayal's Sting",
+            "odds": "(~50%)",
+            "group": "base"
+          },
+          {
+            "name": "The Arkhon's Tools",
+            "odds": "(~38%)",
+            "group": "base"
+          },
+          {
+            "name": "Venarius' Astrolabe",
+            "odds": "(~10%)",
+            "group": "base"
+          },
+          {
+            "name": "Legacy of the Rose",
+            "odds": "(~2%)",
+            "group": "base"
+          },
+          {
+            "name": "Bound By Destiny",
+            "odds": "(10%)",
+            "group": "additional"
+          },
+          {
+            "name": "Frostmage Support",
+            "odds": "(~5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Orb of Remembrance",
+            "odds": "(33%)",
+            "group": "additional"
+          },
+          {
+            "name": "Astrolabe",
+            "odds": "(7.5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Templar Astrolabe",
+            "odds": "(33%)",
+            "group": "additional"
+          },
+          {
+            "name": "Memory Strand",
+            "odds": "",
+            "group": "additional"
+          },
+          {
+            "name": "Monochrome",
+            "odds": "(~3%)",
+            "group": "additional"
+          }
+        ],
+        "entry": {
+          "label": "Echo of Loneliness",
+          "items": [
+            {
+              "name": "Echo of Loneliness",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Uber Neglect",
+        "items": [
+          {
+            "name": "Refuge in Isolation",
+            "odds": "(55%)",
+            "group": "base"
+          },
+          {
+            "name": "Bitter Instinct",
+            "odds": "(30%)",
+            "group": "base"
+          },
+          {
+            "name": "Haunting Memories",
+            "odds": "(13%)",
+            "group": "base"
+          },
+          {
+            "name": "Festering Resentment",
+            "odds": "(~2%)",
+            "group": "base"
+          },
+          {
+            "name": "Lonely Reliquary Key",
+            "odds": "(~1%)",
+            "group": "encounter"
+          }
+        ],
+        "entry": {
+          "label": "Lonely Fragment",
+          "items": [
+            {
+              "name": "Lonely Fragment",
+              "count": 4
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Incarnation of Fear",
+    "location": "Moment of Trauma",
+    "difficulties": [
+      {
+        "name": "Regular Fear",
+        "items": [
+          {
+            "name": "Servant of Decay",
+            "odds": "(50%)",
+            "group": "base"
+          },
+          {
+            "name": "The Unseen Hue",
+            "odds": "(37%)",
+            "group": "base"
+          },
+          {
+            "name": "Enmity's Embrace",
+            "odds": "(11%)",
+            "group": "base"
+          },
+          {
+            "name": "Starcaller",
+            "odds": "(2%)",
+            "group": "base"
+          },
+          {
+            "name": "Bound By Destiny",
+            "odds": "(10%)",
+            "group": "additional"
+          },
+          {
+            "name": "Greater Devour Support",
+            "odds": "(5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Orb of Intention",
+            "odds": "(50%)",
+            "group": "additional"
+          },
+          {
+            "name": "Astrolabe",
+            "odds": "(7.5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Templar Astrolabe",
+            "odds": "(33%)",
+            "group": "additional"
+          },
+          {
+            "name": "Memory Strand",
+            "odds": "",
+            "group": "additional"
+          }
+        ],
+        "entry": {
+          "label": "Echo of Trauma",
+          "items": [
+            {
+              "name": "Echo of Trauma",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Uber Fear",
+        "items": [
+          {
+            "name": "The Caged Mammoth",
+            "odds": "(60%)",
+            "group": "base"
+          },
+          {
+            "name": "Coiling Whisper",
+            "odds": "(36%)",
+            "group": "base"
+          },
+          {
+            "name": "Wing of the Wyvern",
+            "odds": "(2%)",
+            "group": "base"
+          },
+          {
+            "name": "Woespike",
+            "odds": "(2%)",
+            "group": "base"
+          },
+          {
+            "name": "Traumatic Reliquary Key",
+            "odds": "(~1%)",
+            "group": "encounter"
+          }
+        ],
+        "entry": {
+          "label": "Traumatic Fragment",
+          "items": [
+            {
+              "name": "Traumatic Fragment",
+              "count": 4
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Incarnation of Dread",
+    "location": "Moment of Reverence",
+    "difficulties": [
+      {
+        "name": "Regular Dread",
+        "items": [
+          {
+            "name": "Bonemeld",
+            "odds": "(55%)",
+            "group": "base"
+          },
+          {
+            "name": "The Dark Monarch",
+            "odds": "(35%)",
+            "group": "base"
+          },
+          {
+            "name": "Seven Teachings",
+            "odds": "(8%)",
+            "group": "base"
+          },
+          {
+            "name": "Wine of the Prophet",
+            "odds": "(~2%)",
+            "group": "base"
+          },
+          {
+            "name": "Bound By Destiny",
+            "odds": "(10%)",
+            "group": "additional"
+          },
+          {
+            "name": "Congregation Support",
+            "odds": "",
+            "group": "additional"
+          },
+          {
+            "name": "Orb of Unravelling",
+            "odds": "(33%)",
+            "group": "additional"
+          },
+          {
+            "name": "Astrolabe",
+            "odds": "(7.5%)",
+            "group": "additional"
+          },
+          {
+            "name": "Templar Astrolabe",
+            "odds": "(33%)",
+            "group": "additional"
+          },
+          {
+            "name": "Memory Strand",
+            "odds": "",
+            "group": "additional"
+          }
+        ],
+        "entry": {
+          "label": "Echo of Reverence",
+          "items": [
+            {
+              "name": "Echo of Reverence",
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "Uber Dread",
+        "items": [
+          {
+            "name": "The Hallowed Monarch",
+            "odds": "(~54%)",
+            "group": "base"
+          },
+          {
+            "name": "Whispers of Infinity",
+            "odds": "(~30%)",
+            "group": "base"
+          },
+          {
+            "name": "Wellwater Phylactery",
+            "odds": "(~14%)",
+            "group": "base"
+          },
+          {
+            "name": "The Golden Charlatan",
+            "odds": "(~2%)",
+            "group": "base"
+          },
+          {
+            "name": "Mantle of Dreams",
+            "odds": "",
+            "group": "base"
+          },
+          {
+            "name": "Reverent Reliquary Key",
+            "odds": "(~1%)",
+            "group": "encounter"
+          }
+        ],
+        "entry": {
+          "label": "Reverent Fragment",
+          "items": [
+            {
+              "name": "Reverent Fragment",
+              "count": 4
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

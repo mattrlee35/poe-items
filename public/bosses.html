@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Endgame bosses</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page wide">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Path of Exile</p>
+          <h1>Endgame bosses</h1>
+          <p class="lede">Pick a difficulty in each box. Prices are from poe.ninja, and the odds are from the wiki. Per kill is the drop value minus the entry, using the low end of each rate.</p>
+          <nav class="nav"><a href="/">Item lookup</a></nav>
+          <label class="league-label">
+            League
+            <select id="league"></select>
+          </label>
+        </div>
+        <div id="rate" class="rate" hidden></div>
+      </header>
+      <p id="status" class="status" role="status"></p>
+      <section id="bosses" class="bosses"></section>
+    </main>
+    <script src="/bosses.js"></script>
+  </body>
+</html>

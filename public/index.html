@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>poe-items</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Path of Exile</p>
+          <h1>Item lookup</h1>
+          <p class="lede">Prices from poe.ninja. Live listings from the official trade site.</p>
+          <nav class="nav"><a href="/bosses">Endgame bosses</a></nav>
+        </div>
+        <div id="rate" class="rate" hidden></div>
+      </header>
+      <form id="search-form" class="search">
+        <label>
+          League
+          <select id="league" name="league"></select>
+        </label>
+        <label class="query">
+          Item
+          <input id="query" name="q" placeholder="Mageblood, Grace, Lion Sword" autocomplete="off" />
+        </label>
+        <button type="submit">Search</button>
+      </form>
+      <p id="status" class="status" role="status"></p>
+      <section id="results" class="results" aria-live="polite"></section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
