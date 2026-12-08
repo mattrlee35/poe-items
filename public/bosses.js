@@ -1,8 +1,86 @@
 const status = document.querySelector('#status')
 const bosses = document.querySelector('#bosses')
 const rate = document.querySelector('#rate')
+const updated = document.querySelector('#updated')
 const leagueSelect = document.querySelector('#league')
+const openDifficulty = new Map()
+const killsPerHour = new Map()
+try {
+  const savedKills = JSON.parse(localStorage.getItem('poe-items:kills') || 'null')
+  if (savedKills && typeof savedKills === 'object') {
+    for (const [name, value] of Object.entries(savedKills)) {
+      if (value) killsPerHour.set(name, String(value))
+    }
+  }
+} catch {
+  // A number can still be typed if the saved speeds cannot be read.
+}
+const FRESH_MS = 30 * 60 * 1000
 let bossList = []
+let requestId = 0
+
+function readFresh(key) {
+  try {
+    const entry = JSON.parse(localStorage.getItem(key) || 'null')
+    if (!entry || Date.now() - entry.at >= FRESH_MS) return null
+    return entry.data
+  } catch {
+    return null
+  }
+}
+
+function writeFresh(key, data) {
+  try {
+    localStorage.setItem(key, JSON.stringify({ at: Date.now(), data }))
+  } catch {
+    // Keep going when the browser cannot store the snapshot.
+  }
+}
+
+function fillLeagues(leagues) {
+  leagueSelect.replaceChildren(
+    ...leagues.map((league) => {
+      const option = document.createElement('option')
+      option.value = league.id
+      option.textContent = league.name
+      return option
+    }),
+  )
+}
+
+function showUpdated(at) {
+  if (!at) {
+    updated.textContent = ''
+    updated.dateTime = ''
+    return
+  }
+  const when = new Date(at)
+  const time = when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+  const sameDay = when.toDateString() === new Date().toDateString()
+  updated.dateTime = when.toISOString()
+  updated.textContent = sameDay
+    ? `Last refreshed ${time}`
+    : `Last refreshed ${when.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`
+}
+
+function refreshedAt(rateAt, priceAt) {
+  const times = [rateAt, priceAt].filter((value) => typeof value === 'number')
+  return times.length ? Math.min(...times) : null
+}
+
+function showSaved(league) {
+  const saved = readFresh(`poe-items:prices:${league}`)
+  if (!saved?.prices || needsTierPrices(saved.prices)) return false
+  if (saved.rate) renderRate(saved.rate)
+  renderBosses(bossList, saved.prices)
+  showUpdated(saved.updatedAt)
+  status.textContent = ''
+  return true
+}
+
+function rememberLeague(league, rate, prices, updatedAt) {
+  writeFresh(`poe-items:prices:${league}`, { rate, prices, updatedAt })
+}
 
 function renderRate(data) {
   rate.replaceChildren()
@@ -64,9 +142,10 @@ function dropChance(odds) {
 
 function itemTiers(item, price) {
   const tiers = price?.tiers || []
+  if (!item.minIlvl && !item.maxIlvl) return tiers.filter((tier) => tier.ilvl == null)
   const min = item.minIlvl || 0
   const max = item.maxIlvl || Infinity
-  return tiers.filter((tier) => tier.ilvl >= min && tier.ilvl <= max)
+  return tiers.filter((tier) => tier.ilvl != null && tier.ilvl >= min && tier.ilvl <= max)
 }
 
 function itemWorth(item, price) {
@@ -173,13 +252,27 @@ function renderBosses(list, prices) {
   for (const boss of list) {
     const difficulties = pricedDifficulties(boss, prices)
     if (!difficulties.length) continue
+    const active = Math.min(openDifficulty.get(boss.name) ?? 0, difficulties.length - 1)
     const section = document.createElement('article')
     section.className = 'boss'
     const title = document.createElement('h2')
     title.textContent = boss.name
+    const killsLabel = document.createElement('label')
+    killsLabel.className = 'kills'
+    const killsInput = document.createElement('input')
+    killsInput.type = 'number'
+    killsInput.min = '0'
+    killsInput.step = 'any'
+    killsInput.inputMode = 'decimal'
+    killsInput.setAttribute('aria-label', `Kills per hour, ${boss.name}`)
+    if (killsPerHour.has(boss.name)) killsInput.value = killsPerHour.get(boss.name)
+    const killsUnit = document.createElement('span')
+    killsUnit.textContent = '/hr'
+    if (!killsInput.value) killsInput.value = '0'
+    killsLabel.append(killsInput, killsUnit)
     const location = document.createElement('p')
     location.className = 'location'
-    location.textContent = difficulties[0].location || boss.location
+    location.textContent = difficulties[active].location || boss.location
     const heading = document.createElement('div')
     heading.className = 'boss-head'
     const names = document.createElement('div')
@@ -215,7 +308,7 @@ function renderBosses(list, prices) {
             icon.src = price.icon
             link.append(icon)
           }
-          link.append(tier ? `${item.name} ilvl ${tier.ilvl}` : item.name)
+          link.append(tier?.ilvl != null ? `${item.name} ilvl ${tier.ilvl}` : item.name)
           const odds = document.createElement('span')
           odds.className = 'odds'
           odds.textContent = item.odds || ''
@@ -241,6 +334,35 @@ function renderBosses(list, prices) {
       return row
     })
 
+    const hourlyRow = document.createElement('div')
+    hourlyRow.className = 'profit hourly-row'
+    const hourly = document.createElement('span')
+    hourly.className = 'profit-value'
+    hourlyRow.append(killsLabel, hourly)
+
+    function showHourly(index) {
+      const count = Number(killsInput.value)
+      const profit = Number.isFinite(count) && count >= 0 ? expectedProfit(difficulties[index], prices) : null
+      hourlyRow.hidden = false
+      hourly.classList.toggle('loss', Boolean(profit && profit.chaos * count < -0.05))
+      hourly.textContent = profit
+        ? signedPriceLabel(profit.chaos * count, profit.divine == null ? null : profit.divine * count)
+        : ''
+    }
+
+    killsInput.addEventListener('input', () => {
+      const value = killsInput.value.trim()
+      if (value) killsPerHour.set(boss.name, value)
+      else killsPerHour.delete(boss.name)
+      try {
+        localStorage.setItem('poe-items:kills', JSON.stringify(Object.fromEntries(killsPerHour)))
+      } catch {
+        // The hourly total still updates for this visit.
+      }
+      showHourly(openDifficulty.get(boss.name) ?? active)
+    })
+    showHourly(active)
+
     let picker = null
     if (difficulties.length > 1) {
       picker = document.createElement('div')
@@ -249,8 +371,10 @@ function renderBosses(list, prices) {
         const button = document.createElement('button')
         button.type = 'button'
         button.textContent = difficulty.name
-        button.classList.toggle('active', index === 0)
+        button.classList.toggle('active', index === active)
         button.addEventListener('click', () => {
+          openDifficulty.set(boss.name, index)
+          showHourly(index)
           for (const other of picker.querySelectorAll('button')) other.classList.toggle('active', other === button)
           location.textContent = difficulty.location || boss.location
           lists.forEach((items, itemIndex) => {
@@ -267,47 +391,86 @@ function renderBosses(list, prices) {
       })
     }
 
-    if (entryRows[0]) entryRows[0].hidden = false
+    if (entryRows[active]) entryRows[active].hidden = false
     heading.append(...entryRows.filter(Boolean))
     if (picker) section.append(picker)
-    lists[0].hidden = false
-    if (profitRows[0]) profitRows[0].hidden = false
-    section.append(...lists, ...profitRows.filter(Boolean))
+    lists[active].hidden = false
+    if (profitRows[active]) profitRows[active].hidden = false
+    section.append(...lists, ...profitRows.filter(Boolean), hourlyRow)
     bosses.append(section)
   }
 }
 
+function needsTierPrices(prices) {
+  return bossList.some((boss) => boss.difficulties.some((difficulty) =>
+    difficulty.items.some((item) => (item.minIlvl || item.maxIlvl || item.unidentified) && !prices[item.name]?.tiers),
+  ))
+}
+
 async function loadLeagueData(league) {
+  const request = ++requestId
+  if (showSaved(league)) return
   status.textContent = 'Loading prices…'
+  const tierPromise = fetch(`/api/tiers?league=${encodeURIComponent(league)}`)
   const [rateResponse, priceResponse] = await Promise.all([
     fetch(`/api/rates?league=${encodeURIComponent(league)}`),
     fetch(`/api/prices?league=${encodeURIComponent(league)}`),
   ])
+  if (request !== requestId) return
   const rateData = await rateResponse.json()
   const priceData = await priceResponse.json()
-  if (rateResponse.ok) renderRate(rateData)
+  const savedRate = rateResponse.ok ? rateData : null
+  if (savedRate) renderRate(savedRate)
   if (!priceResponse.ok) throw new Error(priceData.error || 'Could not load prices')
-  renderBosses(bossList, priceData.prices)
-  status.textContent = ''
+  const prices = priceData.prices
+  const updatedAt = refreshedAt(savedRate?.updatedAt, priceData.updatedAt)
+  renderBosses(bossList, prices)
+  showUpdated(updatedAt)
+  if (!needsTierPrices(prices)) {
+    rememberLeague(league, savedRate, prices, updatedAt)
+    status.textContent = ''
+    return
+  }
+  status.textContent = 'Loading unidentified jewel prices…'
+  try {
+    const tierResponse = await tierPromise
+    const tierData = await tierResponse.json()
+    if (request !== requestId) return
+    if (!tierResponse.ok) {
+      status.textContent = ''
+      return
+    }
+    const scroll = window.scrollY
+    for (const [name, rows] of Object.entries(tierData.tiers || {})) {
+      if (!prices[name]) prices[name] = { chaos: rows[0]?.chaos ?? null, divine: rows[0]?.divine ?? null, icon: '' }
+      prices[name].tiers = rows
+    }
+    renderBosses(bossList, prices)
+    window.scrollTo(0, scroll)
+    rememberLeague(league, savedRate, prices, updatedAt)
+  } catch {
+    // The list is already showing poe.ninja prices.
+  }
+  if (request === requestId) status.textContent = ''
 }
 
 async function load() {
-  status.textContent = 'Loading bosses…'
-  const [bossResponse, leagueResponse] = await Promise.all([
-    fetch('/bosses.json'),
-    fetch('/api/leagues'),
-  ])
+  const bossResponse = await fetch('/bosses.json')
   bossList = await bossResponse.json()
-  const leagues = await leagueResponse.json()
   if (!bossResponse.ok) throw new Error('Could not load bosses')
-  leagueSelect.replaceChildren(
-    ...(leagues.leagues || []).map((league) => {
-      const option = document.createElement('option')
-      option.value = league.id
-      option.textContent = league.name
-      return option
-    }),
-  )
+  const savedLeagues = readFresh('poe-items:leagues')
+  if (savedLeagues?.leagues?.length) {
+    fillLeagues(savedLeagues.leagues)
+    if (!leagueSelect.value) return
+    if (!showSaved(leagueSelect.value)) await loadLeagueData(leagueSelect.value)
+    return
+  }
+  status.textContent = 'Loading bosses…'
+  const leagueResponse = await fetch('/api/leagues')
+  const leagues = await leagueResponse.json()
+  if (!leagueResponse.ok) throw new Error(leagues.error || 'Could not load leagues')
+  writeFresh('poe-items:leagues', leagues)
+  fillLeagues(leagues.leagues || [])
   status.textContent = ''
   if (!leagueSelect.value) return
   await loadLeagueData(leagueSelect.value)

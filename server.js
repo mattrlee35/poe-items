@@ -1,5 +1,6 @@
+import { createHash } from 'node:crypto'
 import { createServer } from 'node:http'
-import { readFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -9,7 +10,8 @@ const PUBLIC = path.join(ROOT, 'public')
 const USER_AGENT = 'poe-items/0.1 (personal Path of Exile item lookup)'
 const NINJA = 'https://poe.ninja/poe1/api'
 const TRADE = 'https://www.pathofexile.com/api/trade'
-const CACHE_MS = 5 * 60 * 1000
+const CACHE_MS = 30 * 60 * 1000
+const CACHE_DIR = path.join(ROOT, 'data', 'cache')
 const CHAOS_ICON = 'https://web.poecdn.com/image/Art/2DItems/Currency/CurrencyRerollRare.png'
 const DIVINE_ICON = 'https://web.poecdn.com/image/Art/2DItems/Currency/CurrencyModValues.png'
 
@@ -62,6 +64,7 @@ const FILES = {
 }
 
 const cache = new Map()
+const pending = new Map()
 let tradeQueue = Promise.resolve()
 
 function sleep(ms) {
@@ -74,20 +77,76 @@ function send(res, status, body, type = 'application/json; charset=utf-8') {
   res.end(payload)
 }
 
-async function getJson(url) {
-  const hit = cache.get(url)
-  if (hit && Date.now() - hit.at < CACHE_MS) return hit.data
-  const response = await fetch(url, {
-    headers: { Accept: 'application/json', 'User-Agent': USER_AGENT },
-  })
-  if (response.status === 404) return null
-  if (!response.ok) {
-    const text = await response.text()
-    throw new Error(`${response.status} from ${url}: ${text.slice(0, 180)}`)
+function cachePath(key) {
+  return path.join(CACHE_DIR, `${createHash('sha256').update(key).digest('hex')}.json`)
+}
+
+function freshEntry(entry) {
+  if (!entry || Date.now() - entry.at >= CACHE_MS) return null
+  return entry
+}
+
+function oldestAt(urls) {
+  const times = urls.map((url) => cache.get(url)?.at).filter((at) => typeof at === 'number')
+  return times.length ? Math.min(...times) : Date.now()
+}
+
+async function readEntry(key) {
+  try {
+    const entry = JSON.parse(await readFile(cachePath(key), 'utf8'))
+    if (!entry || typeof entry.at !== 'number' || !('data' in entry)) return null
+    return entry
+  } catch {
+    return null
   }
-  const data = await response.json()
-  cache.set(url, { at: Date.now(), data })
-  return data
+}
+
+async function writeEntry(key, entry) {
+  try {
+    await mkdir(CACHE_DIR, { recursive: true })
+    await writeFile(cachePath(key), JSON.stringify(entry))
+  } catch {
+    // A failed save still leaves the response in memory for this run.
+  }
+}
+
+async function getJson(url) {
+  const hit = freshEntry(cache.get(url))
+  if (hit) return hit.data
+  const existing = pending.get(url)
+  if (existing) return existing
+  const task = (async () => {
+    const stored = freshEntry(await readEntry(url))
+    if (stored) {
+      cache.set(url, stored)
+      return stored.data
+    }
+    try {
+      const response = await fetch(url, {
+        headers: { Accept: 'application/json', 'User-Agent': USER_AGENT },
+      })
+      if (response.status === 404) return null
+      if (!response.ok) {
+        const text = await response.text()
+        throw new Error(`${response.status} from ${url}: ${text.slice(0, 180)}`)
+      }
+      const data = await response.json()
+      const entry = { at: Date.now(), data }
+      cache.set(url, entry)
+      await writeEntry(url, entry)
+      return data
+    } catch (error) {
+      const stale = cache.get(url) || await readEntry(url)
+      if (stale && 'data' in stale) return stale.data
+      throw error
+    }
+  })()
+  pending.set(url, task)
+  try {
+    return await task
+  } finally {
+    if (pending.get(url) === task) pending.delete(url)
+  }
 }
 
 function tradeFetch(url, options = {}) {
@@ -193,9 +252,11 @@ function rateFromExchange(data) {
 
 async function exchangeRate(league) {
   const leagueName = encodeURIComponent(league)
+  const exchangeUrl = `${NINJA}/economy/exchange/current/overview?league=${leagueName}&type=Currency`
+  const currencyUrl = `${NINJA}/economy/stash/current/currency/overview?league=${leagueName}&type=Currency`
   const [exchange, currency] = await Promise.all([
-    getJson(`${NINJA}/economy/exchange/current/overview?league=${leagueName}&type=Currency`),
-    getJson(`${NINJA}/economy/stash/current/currency/overview?league=${leagueName}&type=Currency`),
+    getJson(exchangeUrl),
+    getJson(currencyUrl),
   ])
   const lines = currency?.lines || []
   const chaos = lines.find((line) => line.currencyTypeName === 'Chaos Orb')
@@ -207,6 +268,7 @@ async function exchangeRate(league) {
     chaosPerDivine: rateFromExchange(exchange),
     chaosIcon: absoluteIcon(chaosItem?.image) || chaos?.icon || CHAOS_ICON,
     divineIcon: absoluteIcon(divineItem?.image) || divine?.icon || DIVINE_ICON,
+    updatedAt: oldestAt([exchangeUrl, currencyUrl]),
   }
 }
 
@@ -295,11 +357,12 @@ async function economyLines(league) {
       byName.set(item.name.toLowerCase(), line)
     }
   }
+  const iconUrl = `${NINJA}/economy/stash/current/search?league=${encodeURIComponent(league)}&query=a`
   const icons = await iconIndex(league)
   for (const line of lines) {
     if (!line.icon) line.icon = icons.get(lineName(line).toLowerCase()) || ''
   }
-  return { lines, divineRate }
+  return { lines, divineRate, updatedAt: oldestAt([...stashUrls, ...exchangeUrls, iconUrl]) }
 }
 
 const DIV_CARD_ICON = 'https://web.poecdn.com/image/Art/2DItems/Divination/InventoryIcon.png'
@@ -325,7 +388,50 @@ const UNIDENTIFIED_JEWELS = [
   { name: "Zana's Ingenuity", type: 'Prismatic Ring', corrupted: false },
   { name: 'Sublime Vision', type: 'Prismatic Jewel', corrupted: false },
 ]
+const JEWEL_ILVLS = [85, 86, 87]
 const unidCache = new Map()
+const tierJobs = new Map()
+let catalogPromise
+
+function bossCatalog() {
+  if (!catalogPromise) {
+    catalogPromise = readFile(path.join(PUBLIC, 'bosses.json'), 'utf8')
+      .then((text) => JSON.parse(text))
+      .catch((error) => {
+        catalogPromise = null
+        throw error
+      })
+  }
+  return catalogPromise
+}
+
+function tierTargets(bosses) {
+  const levels = new Map()
+  const unidentified = new Set()
+  for (const boss of bosses) {
+    for (const difficulty of boss.difficulties || []) {
+      for (const item of difficulty.items || []) {
+        if (!item?.name) continue
+        if (item.unidentified) unidentified.add(item.name)
+        if (!item.minIlvl && !item.maxIlvl) continue
+        if (!levels.has(item.name)) levels.set(item.name, new Set())
+        const wanted = levels.get(item.name)
+        for (const ilvl of JEWEL_ILVLS) {
+          if (item.minIlvl && ilvl < item.minIlvl) continue
+          if (item.maxIlvl && ilvl > item.maxIlvl) continue
+          wanted.add(ilvl)
+        }
+      }
+    }
+  }
+  const byIlvl = UNIDENTIFIED_JEWELS
+    .filter((jewel) => levels.has(jewel.name))
+    .map((jewel) => ({ ...jewel, ilvls: [...levels.get(jewel.name)].sort((a, b) => a - b) }))
+  const byPrice = UNIDENTIFIED_JEWELS
+    .filter((jewel) => unidentified.has(jewel.name) && !levels.has(jewel.name))
+    .map((jewel) => ({ ...jewel, ilvls: [null] }))
+  return [...byIlvl, ...byPrice]
+}
 
 function tradePrice(amount, currency, divineRate) {
   if (amount == null || amount <= 0) return null
@@ -335,18 +441,17 @@ function tradePrice(amount, currency, divineRate) {
 }
 
 async function searchJewelTier(league, jewel, ilvl) {
+  const misc = {
+    identified: { option: 'false' },
+    corrupted: { option: jewel.corrupted ? 'true' : 'false' },
+  }
+  if (ilvl != null) misc.ilvl = { min: ilvl, max: ilvl }
   const query = {
     status: { option: 'securable' },
     name: jewel.name,
     type: jewel.type,
     filters: {
-      misc_filters: {
-        filters: {
-          identified: { option: 'false' },
-          corrupted: { option: jewel.corrupted ? 'true' : 'false' },
-          ilvl: { min: ilvl, max: ilvl },
-        },
-      },
+      misc_filters: { filters: misc },
       type_filters: { filters: { rarity: { option: 'unique' } } },
     },
     stats: [{ type: 'and', filters: [] }],
@@ -362,14 +467,25 @@ async function searchJewelTier(league, jewel, ilvl) {
   }
 }
 
+async function cachedTiers(league) {
+  const hit = freshEntry(unidCache.get(league))
+  if (hit) return hit.data
+  const stored = freshEntry(await readEntry(`tiers:${league}`))
+  if (!stored) return null
+  unidCache.set(league, stored)
+  return stored.data
+}
+
 async function unidentifiedTiers(league, divineRate) {
-  const hit = unidCache.get(league)
-  if (hit && Date.now() - hit.at < CACHE_MS) return hit.data
-  const tiers = {}
+  const jewels = tierTargets(await bossCatalog())
+  const cached = await cachedTiers(league)
+  const tiers = { ...(cached || {}) }
+  const missing = jewels.filter((jewel) => !Array.isArray(tiers[jewel.name]))
+  if (cached && !missing.length) return cached
   let failed = false
-  for (const jewel of UNIDENTIFIED_JEWELS) {
+  for (const jewel of missing) {
     const rows = []
-    for (const ilvl of [85, 86, 87]) {
+    for (const ilvl of jewel.ilvls) {
       let found
       try {
         found = await searchJewelTier(league, jewel, ilvl)
@@ -380,38 +496,56 @@ async function unidentifiedTiers(league, divineRate) {
       const priced = found.listings
         .map((row) => {
           const price = tradePrice(row.price, row.currency, divineRate)
-          return price ? { ilvl, ...price } : null
+          if (!price) return null
+          return ilvl == null ? price : { ilvl, ...price }
         })
         .filter(Boolean)
         .sort((a, b) => a.chaos - b.chaos)
       if (priced.length) rows.push(priced[0])
     }
-    if (rows.length) tiers[jewel.name] = rows
     if (failed) break
+    tiers[jewel.name] = rows
   }
-  if (!failed) unidCache.set(league, { at: Date.now(), data: tiers })
+  if (!failed) {
+    const entry = { at: Date.now(), data: tiers }
+    unidCache.set(league, entry)
+    await writeEntry(`tiers:${league}`, entry)
+  }
   return tiers
 }
 
+function jewelTiers(league) {
+  const existing = tierJobs.get(league)
+  if (existing) return existing
+  const job = (async () => {
+    const rate = await exchangeRate(league)
+    return unidentifiedTiers(league, rate.chaosPerDivine)
+  })()
+  tierJobs.set(league, job)
+  job.finally(() => {
+    if (tierJobs.get(league) === job) tierJobs.delete(league)
+  })
+  return job
+}
+
+function applyTiers(prices, tiers) {
+  for (const [name, rows] of Object.entries(tiers || {})) {
+    if (!prices[name]) prices[name] = { chaos: rows[0]?.chaos ?? null, divine: rows[0]?.divine ?? null, icon: '' }
+    prices[name].tiers = rows
+  }
+}
+
 async function bossPrices(league) {
-  const bosses = JSON.parse(await readFile(path.join(PUBLIC, 'bosses.json'), 'utf8'))
+  const bosses = await bossCatalog()
   const names = [...new Set(bosses.flatMap((boss) => boss.difficulties.flatMap((difficulty) => [
     ...difficulty.items.map((item) => item.name || item),
     ...(difficulty.entry?.items || []).map((item) => item.name),
   ])))]
-  const { lines, divineRate } = await economyLines(league)
+  const { lines, divineRate, updatedAt } = await economyLines(league)
   const prices = {}
   for (const name of names) prices[name] = quoteItem(name, lines, divineRate)
-  try {
-    const tiers = await unidentifiedTiers(league, divineRate)
-    for (const [name, rows] of Object.entries(tiers)) {
-      if (!prices[name]) prices[name] = { chaos: rows[0]?.chaos ?? null, divine: rows[0]?.divine ?? null, icon: '' }
-      prices[name].tiers = rows
-    }
-  } catch {
-    // Keep the poe.ninja price when the trade site is rate limiting.
-  }
-  return { league, prices }
+  applyTiers(prices, await cachedTiers(league))
+  return { league, prices, updatedAt }
 }
 
 async function searchItems(league, query) {
@@ -535,6 +669,11 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/prices') {
       const league = url.searchParams.get('league') || 'Covens'
       send(res, 200, await bossPrices(league))
+      return
+    }
+    if (url.pathname === '/api/tiers') {
+      const league = url.searchParams.get('league') || 'Covens'
+      send(res, 200, { league, tiers: await jewelTiers(league) })
       return
     }
     if (url.pathname === '/api/search') {

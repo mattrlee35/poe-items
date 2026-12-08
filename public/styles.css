@@ -28,6 +28,8 @@ body {
 
 .league-label { margin-top: 0.8rem; max-width: 14rem; }
 
+.updated { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.85rem; }
+
 .top {
   display: flex;
   justify-content: space-between;
@@ -154,6 +156,20 @@ button:disabled { opacity: 0.6; cursor: wait; }
 }
 .boss h2 { margin: 0; font-size: 1.2rem; }
 .boss .location { margin: 0.2rem 0 0; color: var(--muted); }
+.kills { display: flex; align-items: center; gap: 0.35rem; }
+.kills span { color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+.kills input {
+  width: 4.4rem;
+  padding: 0.38rem 0.45rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: #3a3126;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+.kills input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .entry {
   display: flex;
@@ -224,6 +240,7 @@ button:disabled { opacity: 0.6; cursor: wait; }
   border-top: 1px solid var(--line);
 }
 .profit[hidden] { display: none; }
+.profit.hourly-row { margin-top: 0.28rem; padding-top: 0; border-top: 0; align-items: center; }
 .profit-label { color: var(--muted); font-size: 0.78rem; }
 .profit-value { color: var(--accent); font-size: 0.95rem; font-weight: 650; white-space: nowrap; }
 .profit-value.loss { color: #d7a394; }

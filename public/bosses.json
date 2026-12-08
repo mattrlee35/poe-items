@@ -1,53 +1,5 @@
 [
   {
-    "name": "Izaro",
-    "location": "The Labyrinth",
-    "difficulties": [
-      {
-        "name": "Izaro",
-        "items": [
-          {
-            "name": "Glitterdisc",
-            "odds": ""
-          },
-          {
-            "name": "Izaro's Turmoil",
-            "odds": ""
-          },
-          {
-            "name": "Izaro's Dilemma",
-            "odds": ""
-          },
-          {
-            "name": "Spine of the First Claimant",
-            "odds": ""
-          },
-          {
-            "name": "Winds of Change",
-            "odds": ""
-          },
-          {
-            "name": "Xirgil's Crank",
-            "odds": ""
-          },
-          {
-            "name": "Death's Door",
-            "odds": ""
-          }
-        ],
-        "entry": {
-          "label": "Offering to the Goddess",
-          "items": [
-            {
-              "name": "Offering to the Goddess",
-              "count": 1
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
     "name": "Atziri",
     "location": "Alluring Abyss",
     "difficulties": [
@@ -213,7 +165,16 @@
             "odds": "(20%)",
             "group": "encounter"
           }
-        ]
+        ],
+        "entry": {
+          "label": "Cradle of Creation",
+          "items": [
+            {
+              "name": "Cradle of Creation (Tier 3)",
+              "count": 1
+            }
+          ]
+        }
       }
     ]
   },
@@ -642,214 +603,6 @@
     ]
   },
   {
-    "name": "Al-Hezmin, the Hunter",
-    "location": "Hunter's Ambush",
-    "difficulties": [
-      {
-        "name": "Al-Hezmin, the Hunter",
-        "items": [
-          {
-            "name": "Council of Cats",
-            "odds": ""
-          },
-          {
-            "name": "Dementophobia",
-            "odds": ""
-          },
-          {
-            "name": "Hunter's Exalted Orb",
-            "odds": ""
-          },
-          {
-            "name": "The Eternal War",
-            "odds": ""
-          },
-          {
-            "name": "The Price of Prescience",
-            "odds": ""
-          },
-          {
-            "name": "Justified Ambition",
-            "odds": ""
-          },
-          {
-            "name": "Al-Hezmin's Crest",
-            "odds": "(100%)"
-          },
-          {
-            "name": "A Fate Worse Than Death",
-            "odds": ""
-          }
-        ],
-        "entry": {
-          "label": "Al-Hezmin Map (Tier 16)",
-          "items": [
-            {
-              "name": "Al-Hezmin Map (Tier 16)",
-              "count": 1
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    "name": "Veritania, the Redeemer",
-    "location": "Redeemer's Eyrie",
-    "difficulties": [
-      {
-        "name": "Veritania, the Redeemer",
-        "items": [
-          {
-            "name": "Dementophobia",
-            "odds": ""
-          },
-          {
-            "name": "Love Through Ice",
-            "odds": ""
-          },
-          {
-            "name": "Redeemer's Exalted Orb",
-            "odds": ""
-          },
-          {
-            "name": "The Eternal War",
-            "odds": ""
-          },
-          {
-            "name": "The Price of Prescience",
-            "odds": ""
-          },
-          {
-            "name": "Justified Ambition",
-            "odds": ""
-          },
-          {
-            "name": "Veritania's Crest",
-            "odds": "(100%)"
-          },
-          {
-            "name": "A Fate Worse Than Death",
-            "odds": ""
-          }
-        ],
-        "entry": {
-          "label": "Veritania Map (Tier 16)",
-          "items": [
-            {
-              "name": "Veritania Map (Tier 16)",
-              "count": 1
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    "name": "Drox, the Warlord",
-    "location": "Warlord's Keep",
-    "difficulties": [
-      {
-        "name": "Drox, the Warlord",
-        "items": [
-          {
-            "name": "Dementophobia",
-            "odds": ""
-          },
-          {
-            "name": "The Eternal War",
-            "odds": ""
-          },
-          {
-            "name": "The Price of Prescience",
-            "odds": ""
-          },
-          {
-            "name": "The Strategist",
-            "odds": ""
-          },
-          {
-            "name": "Warlord's Exalted Orb",
-            "odds": ""
-          },
-          {
-            "name": "Justified Ambition",
-            "odds": ""
-          },
-          {
-            "name": "Drox's Crest",
-            "odds": "(100%)"
-          },
-          {
-            "name": "A Fate Worse Than Death",
-            "odds": ""
-          }
-        ],
-        "entry": {
-          "label": "Drox Map (Tier 16)",
-          "items": [
-            {
-              "name": "Drox Map (Tier 16)",
-              "count": 1
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
-    "name": "Baran, the Crusader",
-    "location": "Crusader's Sanctum",
-    "difficulties": [
-      {
-        "name": "Baran, the Crusader",
-        "items": [
-          {
-            "name": "Crusader's Exalted Orb",
-            "odds": ""
-          },
-          {
-            "name": "Dementophobia",
-            "odds": ""
-          },
-          {
-            "name": "Succor of the Sinless",
-            "odds": ""
-          },
-          {
-            "name": "The Eternal War",
-            "odds": ""
-          },
-          {
-            "name": "The Price of Prescience",
-            "odds": ""
-          },
-          {
-            "name": "Justified Ambition",
-            "odds": ""
-          },
-          {
-            "name": "Baran's Crest",
-            "odds": "(100%)"
-          },
-          {
-            "name": "A Fate Worse Than Death",
-            "odds": ""
-          }
-        ],
-        "entry": {
-          "label": "Baran Map (Tier 16)",
-          "items": [
-            {
-              "name": "Baran Map (Tier 16)",
-              "count": 1
-            }
-          ]
-        }
-      }
-    ]
-  },
-  {
     "name": "Sirus, Awakener of Worlds",
     "location": "Eye of the Storm",
     "difficulties": [
@@ -935,7 +688,9 @@
           {
             "name": "Zana's Ingenuity",
             "odds": "(18%)",
-            "group": "base"
+            "group": "base",
+            "minIlvl": 87,
+            "maxIlvl": 87
           },
           {
             "name": "Oriath's End",
@@ -1242,7 +997,8 @@
           {
             "name": "Forbidden Flame",
             "odds": "(5%)",
-            "group": "additional"
+            "group": "additional",
+            "unidentified": true
           },
           {
             "name": "Exceptional Eldritch Ember",
@@ -1306,7 +1062,8 @@
           {
             "name": "Forbidden Flame",
             "odds": "(5%)",
-            "group": "encounter"
+            "group": "encounter",
+            "unidentified": true
           },
           {
             "name": "Archive Reliquary Key",
@@ -1366,7 +1123,8 @@
           {
             "name": "Forbidden Flesh",
             "odds": "(5%)",
-            "group": "additional"
+            "group": "additional",
+            "unidentified": true
           },
           {
             "name": "Exceptional Eldritch Ichor",
@@ -1425,7 +1183,8 @@
           {
             "name": "Forbidden Flesh",
             "odds": "(5%)",
-            "group": "encounter"
+            "group": "encounter",
+            "unidentified": true
           },
           {
             "name": "Visceral Reliquary Key",

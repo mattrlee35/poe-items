@@ -4,8 +4,8 @@ const stack = (name, count) => ({ label: name, items: [piece(name, count)] })
 const one = (name) => stack(name, 1)
 
 export const entries = {
-  Izaro: one('Offering to the Goddess'),
   Atziri: one('Apex of Atzoatl'),
+  'Uber Atziri': one('Cradle of Creation (Tier 3)'),
   Shaper: set('Key to the Crucible', [
     'Fragment of the Hydra',
     'Fragment of the Chimera',
@@ -26,10 +26,6 @@ export const entries = {
     'Fragment of Emptiness',
   ]),
   'Uber Uber Elder': stack('Decaying Fragment', 4),
-  'Al-Hezmin, the Hunter': one('Al-Hezmin Map (Tier 16)'),
-  'Veritania, the Redeemer': one('Veritania Map (Tier 16)'),
-  'Drox, the Warlord': one('Drox Map (Tier 16)'),
-  'Baran, the Crusader': one('Baran Map (Tier 16)'),
   Sirus: set('Crest of the Elderslayers', [
     "Al-Hezmin's Crest",
     "Veritania's Crest",

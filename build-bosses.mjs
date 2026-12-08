@@ -2,14 +2,9 @@ import { writeFile } from 'node:fs/promises'
 import { applyEntries } from './add-entries.mjs'
 
 const bosses = [
-  ['Izaro', 'The Labyrinth', 'Izaro'],
   ['Atziri', 'Alluring Abyss', 'Atziri, Queen of the Vaal'],
   ['The Shaper', "The Shaper's Realm", 'The Shaper'],
   ['The Elder', 'Absence of Value and Meaning', 'The Elder'],
-  ['Al-Hezmin, the Hunter', "Hunter's Ambush", 'Al-Hezmin, the Hunter'],
-  ['Veritania, the Redeemer', "Redeemer's Eyrie", 'Veritania, the Redeemer'],
-  ['Drox, the Warlord', "Warlord's Keep", 'Drox, the Warlord'],
-  ['Baran, the Crusader', "Crusader's Sanctum", 'Baran, the Crusader'],
   ['Sirus, Awakener of Worlds', 'Eye of the Storm', 'Sirus, Awakener of Worlds'],
   ['The Maven', 'Absence of Mercy and Empathy', 'The Maven'],
   ['The Black Star', 'Polaric Void', 'The Black Star'],
